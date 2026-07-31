@@ -1,0 +1,65 @@
+<section class="card app-card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Equipos registrados</h2>
+      @if (store.loading()) {
+        <span class="text-muted small">Cargando...</span>
+      }
+    </div>
+
+    @if (mensaje) {
+      <div class="alert alert-info py-2">{{ mensaje }}</div>
+    }
+
+    @if (store.error() && !store.usandoCache() && store.equipos().length === 0) {
+      <div class="alert alert-danger py-2">{{ store.error() }}</div>
+    }
+
+    @if (store.equipos().length > 0) {
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @for (equipo of store.equipos(); track equipo.codigo) {
+          <div class="col">
+            <div class="card equipo-card h-100" [class.seleccionado]="esSeleccionado(equipo)">
+              <div class="card-header d-flex justify-content-between align-items-center bg-white">
+                <span class="mono small text-muted">{{ equipo.codigo }}</span>
+                <span [class]="claseEstado(equipo.estado)">{{ equipo.estado }}</span>
+              </div>
+              <div class="card-body">
+                <h3 class="h6">{{ equipo.nombre }}</h3>
+                <dl class="row small mb-0">
+                  <dt class="col-5 text-muted">Categoria</dt>
+                  <dd class="col-7">{{ equipo.categoria }}</dd>
+                  <dt class="col-5 text-muted">Laboratorio</dt>
+                  <dd class="col-7">{{ equipo.laboratorio }}</dd>
+                  <dt class="col-5 text-muted">Responsable</dt>
+                  <dd class="col-7">{{ equipo.responsable }}</dd>
+                </dl>
+              </div>
+              <div class="card-footer bg-white d-flex flex-column gap-2">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  [disabled]="equipo.estado !== 'Disponible'"
+                  (click)="seleccionar(equipo)"
+                >
+                  {{ esSeleccionado(equipo) ? 'Seleccionado para prestamo' : 'Seleccionar para prestamo' }}
+                </button>
+                <select
+                  class="form-select form-select-sm"
+                  [attr.aria-label]="'Cambiar estado de ' + equipo.codigo"
+                  (change)="cambiarEstado(equipo, $any($event.target).value)"
+                >
+                  @for (estado of estados; track estado) {
+                    <option [value]="estado" [selected]="estado === equipo.estado">{{ estado }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (!store.loading()) {
+      <p class="text-muted">No hay equipos registrados todavia.</p>
+    }
+  </div>
+</section>

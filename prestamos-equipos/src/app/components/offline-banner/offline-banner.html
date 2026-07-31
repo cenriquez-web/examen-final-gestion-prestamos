@@ -1,0 +1,15 @@
+@if (!connectivity.online() || equiposStore.usandoCache() || prestamosStore.usandoCache()) {
+  <div class="alert alert-warning rounded-0 mb-0 py-2 text-center" role="alert">
+    @if (!connectivity.online()) {
+      <span class="me-2">&#9888; Sin conexion a Internet.</span>
+    }
+    @if (equiposStore.usandoCache() || prestamosStore.usandoCache()) {
+      <span>
+        Mostrando la ultima informacion consultada
+        @if (equiposStore.ultimaActualizacion()) {
+          (guardada el {{ equiposStore.ultimaActualizacion() | date: 'dd/MM/yyyy HH:mm' }})
+        }.
+      </span>
+    }
+  </div>
+}

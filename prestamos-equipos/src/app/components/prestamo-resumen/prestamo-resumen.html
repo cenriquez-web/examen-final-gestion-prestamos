@@ -1,0 +1,21 @@
+@if (store.ultimoRegistrado(); as p) {
+  <section class="card app-card mb-4 border-success">
+    <div class="card-body">
+      <h2 class="h6 text-success mb-3">&#10003; Resumen del ultimo prestamo registrado</h2>
+      <dl class="row small mb-0">
+        <dt class="col-4 col-md-3 text-muted">Equipo</dt>
+        <dd class="col-8 col-md-9">{{ p.equipo_nombre }} <span class="mono text-muted">({{ p.equipo_codigo }})</span></dd>
+        <dt class="col-4 col-md-3 text-muted">Solicitante</dt>
+        <dd class="col-8 col-md-9">{{ p.solicitante }}</dd>
+        <dt class="col-4 col-md-3 text-muted">Fecha de prestamo</dt>
+        <dd class="col-8 col-md-9">{{ p.fecha_prestamo | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        <dt class="col-4 col-md-3 text-muted">Devolucion estimada</dt>
+        <dd class="col-8 col-md-9">{{ p.fecha_devolucion_estimada | date: 'dd/MM/yyyy' }}</dd>
+        @if (p.observaciones) {
+          <dt class="col-4 col-md-3 text-muted">Observaciones</dt>
+          <dd class="col-8 col-md-9">{{ p.observaciones }}</dd>
+        }
+      </dl>
+    </div>
+  </section>
+}

@@ -1,0 +1,77 @@
+/* Personalizacion sobre Bootstrap 5 (Parte 1): paleta vino/rosa propia de esta variante
+   ("Gestion de Prestamos de Equipos" con atribucion Cristina), mas estilos propios para
+   tarjetas, navbar y badges. */
+:root {
+  --bs-primary: #6d2545;
+  --bs-primary-rgb: 109, 37, 69;
+  --bs-secondary: #8a6070;
+  --bs-body-bg: #fdf1f5;
+  --bs-body-color: #3b1f2b;
+  --bs-border-radius: 0.65rem;
+  --bs-border-radius-lg: 1rem;
+
+  --color-accent: #f4a6c6;
+  --color-accent-light: #fbd5e6;
+  --shadow-card: 0 1px 3px rgba(59, 31, 43, 0.08), 0 8px 20px rgba(59, 31, 43, 0.06);
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.navbar-gestion {
+  background: linear-gradient(120deg, #6d2545 0%, #8a3a5c 100%);
+}
+
+.navbar-gestion .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.badge-total {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.app-card {
+  box-shadow: var(--shadow-card);
+  border: none;
+  border-top: 3px solid var(--color-accent);
+}
+
+.equipo-card {
+  box-shadow: var(--shadow-card);
+  border: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.equipo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(59, 31, 43, 0.12);
+}
+
+.equipo-card.seleccionado {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.stat-card {
+  border: none;
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: var(--shadow-card);
+  border-left: 5px solid var(--bs-primary);
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.app-footer {
+  color: var(--bs-secondary);
+  font-size: 0.85rem;
+}
+
+.mono {
+  font-family: 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+}

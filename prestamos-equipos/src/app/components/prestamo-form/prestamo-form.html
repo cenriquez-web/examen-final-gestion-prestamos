@@ -1,0 +1,72 @@
+<section class="card app-card mb-4">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Registrar prestamo</h2>
+
+    @if (equiposStore.seleccionado(); as equipo) {
+      <div class="d-flex justify-content-between align-items-start mb-3 p-3 bg-light rounded">
+        <div>
+          <span class="mono small text-muted d-block">{{ equipo.codigo }}</span>
+          <strong>{{ equipo.nombre }}</strong>
+          <div class="small text-muted">{{ equipo.laboratorio }}</div>
+        </div>
+        <div class="text-end">
+          <span [class]="claseEstado(equipo.estado)">{{ equipo.estado }}</span>
+          <button type="button" class="btn btn-link btn-sm d-block" (click)="cancelarSeleccion()">
+            Cancelar seleccion
+          </button>
+        </div>
+      </div>
+
+      <form (ngSubmit)="registrar()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="solicitante">Solicitante</label>
+            <input
+              id="solicitante"
+              name="solicitante"
+              type="text"
+              class="form-control"
+              placeholder="Nombre del estudiante o docente"
+              [(ngModel)]="solicitante"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="fechaDevolucion">Fecha de devolucion estimada</label>
+            <input
+              id="fechaDevolucion"
+              name="fechaDevolucionEstimada"
+              type="date"
+              class="form-control"
+              [(ngModel)]="fechaDevolucionEstimada"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="observaciones">Observaciones (opcional)</label>
+            <textarea
+              id="observaciones"
+              name="observaciones"
+              class="form-control"
+              rows="2"
+              placeholder="Motivo del prestamo, practica asociada, etc."
+              [(ngModel)]="observaciones"
+            ></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3" [disabled]="guardando()">
+          {{ guardando() ? 'Registrando...' : 'Registrar prestamo' }}
+        </button>
+      </form>
+    } @else {
+      <div class="alert alert-info mb-0">
+        Selecciona un equipo <strong>disponible</strong> en el listado para registrar un prestamo.
+      </div>
+    }
+
+    @if (mensaje(); as m) {
+      <div [class]="'alert mt-3 mb-0 ' + (m.tipo === 'ok' ? 'alert-success' : 'alert-danger')">{{ m.texto }}</div>
+    }
+  </div>
+</section>

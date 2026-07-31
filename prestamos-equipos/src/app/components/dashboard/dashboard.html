@@ -1,0 +1,37 @@
+<section class="mb-4">
+  <h2 class="h5 mb-3">Estadisticas generales <span class="badge text-bg-light border">funcionalidad adicional</span></h2>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    <div class="col">
+      <div class="card stat-card h-100">
+        <div class="card-body">
+          <div class="stat-value text-success">{{ equiposStore.disponibles() }}</div>
+          <div class="text-muted small">Equipos disponibles</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card stat-card h-100" style="border-left-color: var(--bs-primary)">
+        <div class="card-body">
+          <div class="stat-value text-primary">{{ equiposStore.prestados() }}</div>
+          <div class="text-muted small">Equipos prestados</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card stat-card h-100" style="border-left-color: #f59e0b">
+        <div class="card-body">
+          <div class="stat-value text-warning">{{ equiposStore.enMantenimiento() }}</div>
+          <div class="text-muted small">En mantenimiento</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card stat-card h-100" style="border-left-color: #4f46e5">
+        <div class="card-body">
+          <div class="stat-value" style="color: #4f46e5">{{ prestamosStore.activos().length }}</div>
+          <div class="text-muted small">Prestamos activos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
